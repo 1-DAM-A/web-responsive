@@ -3,8 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contacta con la organización de la Liga Canaria de Videojuegos o inscribe a tu equipo.">
   <title>Contacto | Steam Games</title>
   <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/contacto.css">
   <script src="js/main.js" defer></script>
 </head>
 <body>
@@ -22,9 +24,56 @@
     </div>
   </header>
 
-  <!-- ===== contenido de pagina ===== -->
+  <!-- ===== Contenido de pagina ===== -->
   <main class="contenedor">
-    <h1>Página de contacto</h1>
+    <section class="intro-contacto" aria-labelledby="titulo-contacto">
+      <h1 id="titulo-contacto">Contacto e Inscripciones</h1>
+      <p>
+        ¿Quieres apuntar a tu equipo, resolver dudas sobre las normas o proponer
+        un juego nuevo para la Liga Canaria de Videojuegos? Rellena el formulario
+        y te responderemos lo antes posible.
+      </p>
+    </section>
+
+    <section class="contenedor-formulario" aria-labelledby="titulo-form">
+      <h2 id="titulo-form">Envíanos un mensaje</h2>
+      <form class="formulario-contacto" action="#" method="post">
+        <div class="campo-grupo">
+          <label for="nombre">Nombre o Nick</label>
+          <input
+            type="text"
+            id="nombre"
+            name="nombre"
+            placeholder="Ej. Alex_TFE"
+            required
+          >
+        </div>
+
+        <div class="campo-grupo">
+          <label for="email">Correo electrónico</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="tuemail@ejemplo.com"
+            required
+          >
+        </div>
+
+        <div class="campo-grupo">
+          <label for="mensaje">Mensaje</label>
+          <textarea
+            id="mensaje"
+            name="mensaje"
+            rows="5"
+            placeholder="Cuéntanos tu consulta, tu isla o los datos de tu equipo..."
+            required
+          ></textarea>
+        </div>
+
+        <button type="submit" class="btn">Enviar mensaje</button>
+      </form>
+    </section>
   </main>
 
   <!-- ===== Pie de pagina ===== -->
