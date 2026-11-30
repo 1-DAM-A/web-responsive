@@ -1,0 +1,93 @@
+/* =========================================================
+   juegos.css · Estilos específicos de la página de juegos
+   Usa las variables globales definidas en estilos.css
+   ========================================================= */
+
+.intro-juegos {
+  margin-bottom: var(--espacio-xl);
+}
+
+/* Rejilla de tarjetas adaptable */
+.grid-juegos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--espacio-l);
+  margin-bottom: var(--espacio-xl);
+}
+
+/* Tarjeta individual */
+.tarjeta-juego {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  overflow: hidden;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.tarjeta-juego:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-acento);
+}
+
+.tarjeta-cabecera {
+  background: var(--color-superficie-2);
+  padding: var(--espacio-m) var(--espacio-l);
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.tarjeta-cabecera h2 {
+  margin: var(--espacio-xs) 0 0;
+  font-size: var(--tam-h3);
+}
+
+.etiqueta {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-acento);
+}
+
+.tarjeta-cuerpo {
+  flex: 1;
+  padding: var(--espacio-l);
+}
+
+.detalles-juego {
+  list-style: none;
+  margin: 0;
+  padding: var(--espacio-m) 0 0;
+  border-top: 1px solid var(--color-borde);
+  font-size: 0.9rem;
+  color: var(--color-texto-suave);
+}
+
+.detalles-juego li {
+  margin-bottom: var(--espacio-xs);
+}
+
+.detalles-juego strong {
+  color: var(--color-texto);
+}
+
+.tarjeta-pie {
+  padding: 0 var(--espacio-l) var(--espacio-l);
+}
+
+.tarjeta-pie .btn {
+  width: 100%;
+  text-align: center;
+}
+
+/* Sección inferior */
+.cta-juegos {
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  padding: var(--espacio-l);
+  text-align: center;
+}
