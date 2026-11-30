@@ -3,8 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Juegos oficiales y categorías de la Liga Canaria de Videojuegos.">
   <title>Juegos | Steam Games</title>
   <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/juegos.css">
   <script src="js/main.js" defer></script>
 </head>
 <body>
@@ -24,7 +26,95 @@
 
   <!-- ===== Contenido de la pagina ===== -->
   <main class="contenedor">
-    <h1>Página de juegos</h1>
+    <!-- Introducción -->
+    <section class="intro-juegos" aria-labelledby="titulo-juegos">
+      <h1 id="titulo-juegos">Juegos de la Liga</h1>
+      <p>
+        Esta temporada competimos en las 3 categorías oficiales de la Liga Canaria
+        de Videojuegos. Elige tu título favorito, revisa el formato y apunta a tu equipo.
+      </p>
+    </section>
+
+    <!-- Listado de tarjetas de juegos -->
+    <section class="grid-juegos" aria-label="Catálogo de juegos oficiales">
+
+      <!-- Tarjeta 1 -->
+      <article class="tarjeta-juego">
+        <div class="tarjeta-cabecera">
+          <span class="etiqueta">Shooter Táctico</span>
+          <h2>Counter-Strike 2</h2>
+        </div>
+        <div class="tarjeta-cuerpo">
+          <p>
+            Partidas competitivas 5v5 al mejor de 24 rondas. Precisión, estrategia
+            y comunicación en equipo para dominar los mapas clásicos.
+          </p>
+          <ul class="detalles-juego">
+            <li><strong>Formato:</strong> 5 vs 5</li>
+            <li><strong>Plataforma:</strong> PC (Steam)</li>
+            <li><strong>Plazas:</strong> 16 equipos</li>
+          </ul>
+        </div>
+        <div class="tarjeta-pie">
+          <a href="contacto.html" class="btn">Inscribirse</a>
+        </div>
+      </article>
+
+      <!-- Tarjeta 2 -->
+      <article class="tarjeta-juego">
+        <div class="tarjeta-cabecera">
+          <span class="etiqueta">MOBA</span>
+          <h2>League of Legends</h2>
+        </div>
+        <div class="tarjeta-cuerpo">
+          <p>
+            El clásico de la Grieta del Invocador. Coordina rotaciones, controla
+            objetivos y destruye el nexo rival en enfrentamientos semanales.
+          </p>
+          <ul class="detalles-juego">
+            <li><strong>Formato:</strong> 5 vs 5</li>
+            <li><strong>Plataforma:</strong> PC</li>
+            <li><strong>Plazas:</strong> 16 equipos</li>
+          </ul>
+        </div>
+        <div class="tarjeta-pie">
+          <a href="contacto.html" class="btn">Inscribirse</a>
+        </div>
+      </article>
+
+      <!-- Tarjeta 3 -->
+      <article class="tarjeta-juego">
+        <div class="tarjeta-cabecera">
+          <span class="etiqueta">Deportes / Arcade</span>
+          <h2>Rocket League</h2>
+        </div>
+        <div class="tarjeta-cuerpo">
+          <p>
+            Fútbol sobre ruedas a toda velocidad. Partidos frenéticos de 5 minutos
+            donde los reflejos y el juego aéreo marcan la diferencia.
+          </p>
+          <ul class="detalles-juego">
+            <li><strong>Formato:</strong> 3 vs 3</li>
+            <li><strong>Plataforma:</strong> PC / Consola (Crossplay)</li>
+            <li><strong>Plazas:</strong> 16 equipos</li>
+          </ul>
+        </div>
+        <div class="tarjeta-pie">
+          <a href="contacto.html" class="btn">Inscribirse</a>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- Llamada a la acción -->
+    <section class="cta-juegos" aria-labelledby="titulo-dudas">
+      <h2 id="titulo-dudas">¿Echas en falta algún juego?</h2>
+      <p>
+        Cada temporada votamos nuevos títulos para ampliar la liga. Cuéntanos qué
+        te gustaría jugar en la próxima edición.
+      </p>
+      <a href="contacto.html" class="btn btn-secundario">Proponer un juego</a>
+    </section>
   </main>
 
   <!-- ===== Pie de pagina ===== -->
