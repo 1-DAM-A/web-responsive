@@ -10,7 +10,7 @@
 /* Rejilla de tarjetas adaptable */
 .grid-juegos {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
   gap: var(--espacio-l);
   margin-bottom: var(--espacio-xl);
 }
@@ -90,4 +90,36 @@
   border-radius: var(--radio);
   padding: var(--espacio-l);
   text-align: center;
+}
+
+/* ---------- Responsive ---------- */
+/* La rejilla ya pasa de 3 a 2 y a 1 columna sola (auto-fit).
+   Aquí solo se ajusta el espaciado y el tacto en móvil. */
+@media (max-width: 599px) {
+  .tarjeta-cabecera {
+    padding: var(--espacio-m);
+  }
+
+  .tarjeta-cuerpo {
+    padding: var(--espacio-m);
+  }
+
+  .tarjeta-pie {
+    padding: 0 var(--espacio-m) var(--espacio-m);
+  }
+
+  .cta-juegos {
+    padding: var(--espacio-m);
+  }
+
+  .cta-juegos .btn {
+    display: block;
+    text-align: center;
+  }
+}
+
+@media (hover: none) {
+  .tarjeta-juego:hover {
+    transform: none;
+  }
 }

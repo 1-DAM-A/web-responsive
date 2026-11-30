@@ -206,3 +206,170 @@ a:focus-visible {
   background: var(--color-acento);
   color: var(--color-fondo);
 }
+
+/* ---------- 9. Responsive ---------- */
+/* Puntos de ruptura (sin solaparse):
+     Móvil     ≤ 599px
+     Tablet    600px – 1023px
+     Escritorio ≥ 1024px
+   Casi todo se resuelve cambiando las variables de :root, porque el resto
+   del CSS ya las usa. Los ajustes propios de Juegos y Contacto están en
+   juegos.css y contacto.css (se cargan después de este archivo). */
+
+/* Botón hamburguesa: solo existe en móvil y solo si hay JavaScript */
+.menu-toggle {
+  display: none;
+}
+
+/* ----- Escritorio (≥ 1024px) ----- */
+@media (min-width: 1024px) {
+  :root {
+    --tam-h1: 2.25rem;
+    --tam-h2: 1.6rem;
+  }
+
+  .contenedor {
+    padding-left: var(--espacio-l);
+    padding-right: var(--espacio-l);
+  }
+
+  .menu ul {
+    gap: var(--espacio-m);
+  }
+}
+
+/* ----- Tablet (600px – 1023px) ----- */
+@media (min-width: 600px) and (max-width: 1023px) {
+  :root {
+    --tam-h1: 1.75rem;
+    --tam-h2: 1.4rem;
+    --espacio-xl: 2rem;
+  }
+
+  .contenedor {
+    padding-left: var(--espacio-l);
+    padding-right: var(--espacio-l);
+  }
+}
+
+/* ----- Móvil (≤ 599px) ----- */
+@media (max-width: 599px) {
+  :root {
+    --tam-h1: 1.5rem;
+    --tam-h2: 1.25rem;
+    --tam-h3: 1.1rem;
+    --espacio-l: 1.25rem;
+    --espacio-xl: 1.5rem;
+  }
+
+  .cabecera .contenedor {
+    padding-top: var(--espacio-s);
+    padding-bottom: var(--espacio-s);
+  }
+
+  .logo {
+    font-size: 1.25rem;
+  }
+
+  /* Botón hamburguesa (zona táctil de 44px) */
+  .js .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    background: transparent;
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio);
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+  }
+
+  .js .menu-toggle:hover,
+  .js .menu-toggle:focus-visible {
+    background: var(--color-superficie-2);
+    border-color: var(--color-acento);
+  }
+
+  .js .menu-toggle:focus-visible {
+    outline: 2px solid var(--color-acento);
+    outline-offset: 2px;
+  }
+
+  /* Icono: una barra + dos pseudo-elementos. Pasa a "X" al abrir */
+  .menu-toggle__barras,
+  .menu-toggle__barras::before,
+  .menu-toggle__barras::after {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: var(--color-titulo);
+    border-radius: 2px;
+    transition: transform 0.2s, background 0.2s;
+  }
+
+  .menu-toggle__barras {
+    position: relative;
+  }
+
+  .menu-toggle__barras::before,
+  .menu-toggle__barras::after {
+    content: "";
+    position: absolute;
+    left: 0;
+  }
+
+  .menu-toggle__barras::before { top: -7px; }
+  .menu-toggle__barras::after  { top: 7px; }
+
+  .menu-toggle[aria-expanded="true"] .menu-toggle__barras {
+    background: transparent;
+  }
+  .menu-toggle[aria-expanded="true"] .menu-toggle__barras::before {
+    transform: translateY(7px) rotate(45deg);
+  }
+  .menu-toggle[aria-expanded="true"] .menu-toggle__barras::after {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  /* Menú desplegable a todo el ancho, debajo del logo.
+     Sin JavaScript (.js ausente) se queda visible en columna. */
+  .menu {
+    flex-basis: 100%;
+  }
+
+  .js .menu {
+    display: none;
+  }
+
+  .js .menu.abierto {
+    display: block;
+  }
+
+  .menu ul {
+    flex-direction: column;
+    gap: var(--espacio-xs);
+    padding-top: var(--espacio-s);
+  }
+
+  .menu a {
+    padding: 0.75rem var(--espacio-m);
+  }
+}
+
+/* Pantallas táctiles: sin efecto "levantar" al pulsar */
+@media (hover: none) {
+  .btn:active {
+    transform: none;
+  }
+}
+
+/* Respeta a quien pide menos animación */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}
